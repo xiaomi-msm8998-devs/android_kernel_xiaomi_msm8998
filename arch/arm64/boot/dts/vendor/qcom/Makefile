@@ -451,6 +451,14 @@ sdm630-mtp.dtb \
         sda630-pm660a-qrd-hdk.dtb
 endif
 
+dtb-$(CONFIG_MACH_SAGIT) += xiaomi/sagit-msm8998-mtp.dtb \
+	xiaomi/sagit-msm8998-v2-mtp.dtb \
+	xiaomi/sagit-msm8998-v2.1-mtp.dtb
+
+dtb-$(CONFIG_MACH_CHIRON) += xiaomi/chiron-msm8998-mtp.dtb \
+	xiaomi/chiron-msm8998-v2-mtp.dtb \
+	xiaomi/chiron-msm8998-v2.1-mtp.dtb
+
 always		:= $(dtb-y)
 subdir-y	:= $(dts-dirs)
 clean-files    := *.dtb *.dtbo
