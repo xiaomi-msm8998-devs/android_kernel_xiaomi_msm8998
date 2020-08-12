@@ -1356,6 +1356,8 @@ source "drivers/input/touchscreen/focaltech_touch/Kconfig"
 
 source "drivers/input/touchscreen/nt36xxx/Kconfig"
 
+source "drivers/input/touchscreen/ft5x46/Kconfig"
+
 source "drivers/input/touchscreen/synaptics_dsx_force/Kconfig"
 
 endif

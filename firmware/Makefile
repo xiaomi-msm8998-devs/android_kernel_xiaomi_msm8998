@@ -16,6 +16,9 @@ fw-shipped-$(CONFIG_TOUCHSCREEN_SYNAPTICS_DSX_FORCE) += \
 	synaptics_lgd_4322_sagit.fw \
 	synaptics_jdi_3330_chiron.fw
 
+fw-shipped-$(CONFIG_TOUCHSCREEN_FT5X46) += \
+	ft8716_ebbg_incell_ebbg_chiron.fw
+
 quiet_cmd_fwbin = MK_FW   $@
       cmd_fwbin = FWNAME="$(patsubst firmware/%.gen.S,%,$@)";		     \
 		  FWSTR="$(subst /,_,$(subst .,_,$(subst -,_,$(patsubst	     \
