@@ -12,6 +12,7 @@
 
 #include <dt-bindings/spmi/spmi.h>
 #include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/clock/qcom,rpmcc.h>
 #include <dt-bindings/input/qcom,qpnp-power-on.h>
 #include <dt-bindings/iio/qcom,spmi-vadc.h>
 
@@ -65,13 +66,13 @@
 		};
 
 		pm8998_tz: qcom,temp-alarm@2400 {
-			compatible = "qcom,qpnp-temp-alarm";
+			compatible = "qcom,spmi-temp-alarm";
 			reg = <0x2400 0x100>;
 			interrupts = <0x0 0x24 0x0 IRQ_TYPE_EDGE_RISING>;
-			label = "pm8998_tz";
-			qcom,channel-num = <6>;
-			qcom,temp_alarm-vadc = <&pm8998_vadc>;
+			io-channels = <&pm8998_vadc ADC_DIE_TEMP>;
+			io-channel-names = "thermal";
 			#thermal-sensor-cells = <0>;
+			qcom,temperature-threshold-set = <1>;
 		};
 
 		pm8998_gpios: pinctrl@c000 {
@@ -117,29 +118,19 @@
 		};
 
 		pm8998_rtc: qcom,pm8998_rtc {
-			compatible = "qcom,qpnp-rtc";
-			#address-cells = <1>;
-			#size-cells = <1>;
-			qcom,qpnp-rtc-write = <0>;
-			qcom,qpnp-rtc-alarm-pwrup = <0>;
-
-			qcom,pm8998_rtc_rw@6000 {
-				reg = <0x6000 0x100>;
-			};
-			qcom,pm8998_rtc_alarm@6100 {
-				reg = <0x6100 0x100>;
-				interrupts = <0x0 0x61 0x1 IRQ_TYPE_NONE>;
-			};
+			compatible = "qcom,pm8941-rtc";
+			interrupts = <0x0 0x61 0x1 IRQ_TYPE_NONE>;
 		};
 
 		pm8998_vadc: adc@3100 {
 			compatible = "qcom,spmi-adc-rev2";
-			reg = <0x3100 100>;
+			reg = <0x3100 0x100>;
 			interrupts = <0x0 0x31 0x0 IRQ_TYPE_EDGE_RISING>;
 			interrupt-names = "eoc-int-en-set";
 			#address-cells = <1>;
 			#size-cells = <0>;
 			#io-channel-cells = <1>;
+			io-channel-ranges;
 
 			ref_gnd {
 				label = "ref_gnd";
@@ -161,44 +152,25 @@
 		};
 
 		pm8998_adc_tm: vadc@3400 {
-			compatible = "qcom,qpnp-adc-tm-hc";
+			compatible = "qcom,adc-tm-rev2";
 			reg = <0x3400 0x100>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			interrupts = <0x0 0x34 0x0 IRQ_TYPE_EDGE_RISING>;
-			interrupt-names = "eoc-int-en-set";
-			qcom,adc-vdd-reference = <1875>;
-			qcom,adc_tm-vadc = <&pm8998_vadc>;
-			qcom,decimation = <0>;
-			qcom,fast-avg-setup = <0>;
+			interrupt-names = "thr-int-en";
 			#thermal-sensor-cells = <1>;
+			qcom,pmic-revid = <&pm8998_revid>;
 		};
 
-		pm8998_div_clk1: qcom,clkdiv@5b00 {
-			compatible = "qcom,qpnp-clkdiv";
-			reg = <0x5b00 0x100>;
+		pm8998_clkdiv: clock-controller@5b00 {
+			compatible = "qcom,spmi-clkdiv";
+			reg = <0x5b00 0x300>;
 			#clock-cells = <1>;
-			qcom,cxo-freq = <19200000>;
-			qcom,clkdiv-id = <1>;
-			qcom,clkdiv-init-freq = <19200000>;
-		};
-
-		pm8998_div_clk2: qcom,clkdiv@5c00 {
-			compatible = "qcom,qpnp-clkdiv";
-			reg = <0x5c00 0x100>;
-			#clock-cells = <1>;
-			qcom,cxo-freq = <19200000>;
-			qcom,clkdiv-id = <2>;
-			qcom,clkdiv-init-freq = <19200000>;
-		};
-
-		pm8998_div_clk3: qcom,clkdiv@5d00 {
-			compatible = "qcom,qpnp-clkdiv";
-			reg = <0x5d00 0x100>;
-			#clock-cells = <1>;
-			qcom,cxo-freq = <19200000>;
-			qcom,clkdiv-id = <3>;
-			qcom,clkdiv-init-freq = <19200000>;
+			qcom,num-clkdivs = <3>;
+			clock-output-names = "pm8998_div_clk1",
+					     "pm8998_div_clk2", "pm8998_div_clk3";
+			clocks = <&clock_rpmcc RPM_SMD_XO_CLK_SRC>;
+			clock-names = "xo";
 		};
 	};
 

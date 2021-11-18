@@ -3481,15 +3481,7 @@
 	qcom,adc-bit-resolution = <15>;
 };
 
-&pm8998_div_clk1 {
-	status = "disabled";
-};
-
-&pm8998_div_clk2 {
-	status = "disabled";
-};
-
-&pm8998_div_clk3 {
+&pm8998_clkdiv {
 	status = "disabled";
 };
 

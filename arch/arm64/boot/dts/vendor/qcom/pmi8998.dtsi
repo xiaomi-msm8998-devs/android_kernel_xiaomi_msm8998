@@ -44,6 +44,7 @@
 			io-channels = <&pmi8998_rradc 7>;
 			io-channel-names = "thermal";
 			#thermal-sensor-cells = <0>;
+			qcom,temperature-threshold-set = <1>;
 		};
 
 		pmi8998_gpios: pinctrl@c000 {
@@ -543,6 +544,7 @@
 			qcom,boost-current-limit = <970>;
 			qcom,switching-freq = <800>; /* 800KHz */
 			qcom,string-cfg = <9>; /* 00 01 02 */
+			qcom,auto-calibration;
 
 			qcom,pmic-revid = <&pmi8998_revid>;
 			status = "disabled";
