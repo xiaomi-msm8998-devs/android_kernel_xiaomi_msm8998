@@ -31,6 +31,14 @@ ifeq ($(CONFIG_ARCH_MSM8998), y)
 include $(srctree)/techpack/audio/config/msm8998auto.conf
 export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/msm8998auto.conf)
 endif
+ifeq ($(CONFIG_MACH_CHIRON), y)
+include $(srctree)/techpack/audio/config/xiaomi/chironauto.conf
+export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/xiaomi/chironauto.conf)
+endif
+ifeq ($(CONFIG_MACH_SAGIT), y)
+include $(srctree)/techpack/audio/config/xiaomi/sagitauto.conf
+export $(shell sed 's/=.*//' $(srctree)/techpack/audio/config/xiaomi/sagitauto.conf)
+endif
 
 # Use USERINCLUDE when you must reference the UAPI directories only.
 USERINCLUDE     += \
@@ -74,6 +82,14 @@ endif
 ifeq ($(CONFIG_ARCH_MSM8998), y)
 LINUXINCLUDE    += \
                 -include $(srctree)/techpack/audio/config/msm8998autoconf.h
+endif
+ifeq ($(CONFIG_MACH_CHIRON), y)
+LINUXINCLUDE    += \
+                -include $(srctree)/techpack/audio/config/xiaomi/chironautoconf.h
+endif
+ifeq ($(CONFIG_MACH_SAGIT), y)
+LINUXINCLUDE    += \
+                -include $(srctree)/techpack/audio/config/xiaomi/sagitautoconf.h
 endif
 obj-y += soc/
 obj-y += dsp/
