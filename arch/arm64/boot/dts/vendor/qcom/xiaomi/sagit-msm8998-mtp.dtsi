@@ -796,12 +796,18 @@
 	label = "white";
 };
 
-&blue_led { /* Left button backlight */
-	linux,name = "button-backlight";
-};
+&pmi8998_lsid1 {
+	qcom,leds@d000 {
+		/* Blue led was used for powersupply of left button key backlight */
+		blue {
+			label = "button-backlight";
+		};
 
-&green_led { /* Right button backlight */
-	linux,name = "button-backlight1";
+		/* Green led was used for powersupply of right button key backlight */
+		green {
+			label = "button-backlight1";
+		};
+	};
 };
 
 &pmi8998_charger {
