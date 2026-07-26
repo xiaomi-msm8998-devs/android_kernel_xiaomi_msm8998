@@ -133,42 +133,42 @@
 
 &gdsc_venus {
 	clock-names = "bus_clk", "maxi_clk", "core_clk";
-	clocks = <&clock_mmss clk_mmss_video_axi_clk>,
-		<&clock_mmss clk_mmss_video_maxi_clk>,
-		<&clock_mmss clk_mmss_video_core_clk>;
+	clocks = <&clock_mmss MMSS_VIDEO_AXI_CLK>,
+		<&clock_mmss MMSS_VIDEO_MAXI_CLK>,
+		<&clock_mmss MMSS_VIDEO_CORE_CLK>;
 };
 
 &gdsc_venus_core0 {
 	clock-names = "core0_clk";
-	clocks = <&clock_mmss clk_mmss_video_subcore0_clk>;
+	clocks = <&clock_mmss MMSS_VIDEO_SUBCORE0_CLK>;
 };
 
 &gdsc_venus_core1 {
 	clock-names = "core1_clk";
-	clocks = <&clock_mmss clk_mmss_video_subcore1_clk>;
+	clocks = <&clock_mmss MMSS_VIDEO_SUBCORE1_CLK>;
 };
 
 &gdsc_camss_top {
 	clock-names = "bus_clk", "vfe_axi";
-	clocks = <&clock_mmss clk_mmss_camss_cpp_axi_clk>,
-		<&clock_mmss clk_mmss_camss_vfe_vbif_axi_clk>;
+	clocks = <&clock_mmss MMSS_CAMSS_CPP_AXI_CLK>,
+		<&clock_mmss MMSS_CAMSS_VFE_VBIF_AXI_CLK>;
 };
 
 &gdsc_vfe0 {
 	clock-names = "core0_clk" , "core0_stream_clk";
-	clocks = <&clock_mmss clk_mmss_camss_vfe0_clk>,
-		<&clock_mmss clk_mmss_camss_vfe0_stream_clk>;
+	clocks = <&clock_mmss MMSS_CAMSS_VFE0_CLK>,
+		<&clock_mmss MMSS_CAMSS_VFE0_STREAM_CLK>;
 };
 
 &gdsc_vfe1 {
 	clock-names = "core1_clk" , "core1_stream_clk";
-	clocks = <&clock_mmss clk_mmss_camss_vfe1_clk>,
-		<&clock_mmss clk_mmss_camss_vfe1_stream_clk>;
+	clocks = <&clock_mmss MMSS_CAMSS_VFE1_CLK>,
+		<&clock_mmss MMSS_CAMSS_VFE1_STREAM_CLK>;
 };
 
 &gdsc_cpp {
 	clock-names = "core_clk";
-	clocks = <&clock_mmss clk_mmss_camss_cpp_clk>;
+	clocks = <&clock_mmss MMSS_CAMSS_CPP_CLK>;
 };
 
 &i2c_5 {

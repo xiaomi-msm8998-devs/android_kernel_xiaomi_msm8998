@@ -30,7 +30,7 @@
 		compatible = "qca,wcn3990";
 
 		clock-names = "rf_clk2";
-		clocks = <&clock_gcc clk_rf_clk2_pin>;
+		clocks = <&clock_rpmcc RPM_SMD_RF_CLK2_PIN>;
 
 		qca,bt-vdd-io-supply = <&pm8998_s3>;
 		qca,bt-vdd-xtal-supply = <&pm8998_s5>;
@@ -232,8 +232,8 @@
 		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
 
 		clock-names = "iface_clk", "core_clk";
-		clocks = <&clock_gcc clk_gcc_blsp1_ahb_clk>,
-			 <&clock_gcc clk_gcc_blsp1_qup5_i2c_apps_clk>;
+		clocks = <&clock_gcc GCC_BLSP1_AHB_CLK>,
+			 <&clock_gcc GCC_BLSP1_QUP5_I2C_APPS_CLK>;
 
 		synaptics,pwr-reg-name = "vdd";
 		synaptics,lab-reg-name = "lab";
@@ -344,7 +344,7 @@
 		pinctrl-1 = <&nfc_int_suspend &nfc_enable_suspend>;
 
 		clock-names = "ref_clk";
-		clocks = <&clock_gcc clk_ln_bb_clk3_pin>;
+		clocks = <&clock_rpmcc RPM_SMD_LN_BB_CLK3_PIN>;
 
 		qcom,clk-src = "BBCLK3";
 
@@ -747,8 +747,8 @@
 		pinctrl-1 = <&fp_suspend>;
 
 		clock-names = "iface_clk", "core_clk";
-		clocks = <&clock_gcc clk_gcc_blsp2_ahb_clk>,
-			 <&clock_gcc clk_gcc_blsp2_qup6_spi_apps_clk>;
+		clocks = <&clock_gcc GCC_BLSP2_AHB_CLK>,
+			 <&clock_gcc GCC_BLSP2_QUP6_SPI_APPS_CLK>;
 
 		fp-gpio-reset = <&tlmm 37 0>;
 		fp-gpio-irq = <&tlmm 121 0>;
