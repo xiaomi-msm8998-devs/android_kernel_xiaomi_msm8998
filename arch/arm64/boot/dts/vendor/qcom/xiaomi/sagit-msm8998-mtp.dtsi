@@ -147,7 +147,7 @@
 	};
 
 	/* GPIO 13 */
-	gpio@cc00 {
+	pm8998_gpio_13: gpio@cc00 {
 		qcom,mode = <1>;
 		qcom,output-type = <0>;
 		qcom,pull = <5>;
