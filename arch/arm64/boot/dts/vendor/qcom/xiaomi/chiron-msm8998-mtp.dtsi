@@ -18,7 +18,6 @@
 #include "msm-pmi8998.dtsi"
 #include "msm8998-regulator.dtsi"
 #include "msm8998-camera.dtsi"
-#include "../msm8998-mdss-panels.dtsi"
 #include "msm8998-mdss-panels.dtsi"
 #include "msm8998-audio.dtsi"
 #include "msm8998-mdss.dtsi"
