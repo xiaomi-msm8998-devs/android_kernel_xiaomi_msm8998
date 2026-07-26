@@ -10,6 +10,8 @@
  * GNU General Public License for more details.
  */
 
+#include <dt-bindings/input/qcom,qpnp-power-on.h>
+
 &spmi_bus {
 	qcom,pm8998@0 {
 		qcom,power-on@800 {
@@ -24,7 +26,7 @@
 
 			qcom,pon_3 {
 				qcom,s1-timer = <3072>;
-				qcom,s2-type = <PON_POWER_OFF_WARM_RESET>;
+				qcom,s2-type = <PON_POWER_OFF_TYPE_WARM_RESET>;
 			};
 		};
 	};
