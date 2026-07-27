@@ -422,7 +422,7 @@
 	qcom,wave-play-rate-us = <4878>;
 	qcom,vmax-mv = <2552>;
 	qcom,wave-shape = "sine";
-	qcom,brake-pattern = [03 02 00 00];
+	qcom,brake-pattern = <3 2 0 0>;
 
 	status = "okay";
 };
