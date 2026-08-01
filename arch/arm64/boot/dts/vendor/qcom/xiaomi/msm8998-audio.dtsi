@@ -13,6 +13,14 @@
 /delete-node/ &wcd_usbc_analog_en1_gpio;
 /delete-node/ &wcd_usbc_analog_en2n_gpio;
 
+&msm8998_wdsp_mgr {
+	status = "disabled";
+};
+
+&msm8998_wdsp_glink {
+	status = "disabled";
+};
+
 &snd_9335 {
 	/delete-property/ qcom,us-euro-gpios;
 

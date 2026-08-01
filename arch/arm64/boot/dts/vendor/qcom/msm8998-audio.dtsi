@@ -74,7 +74,7 @@
 		qcom,msm-cpe-lsm-id = <3>;
 	};
 
-	qcom,wcd-dsp-mgr {
+	msm8998_wdsp_mgr: qcom,wcd-dsp-mgr {
 		compatible = "qcom,wcd-dsp-mgr";
 		qcom,wdsp-components = <&wcd934x_cdc 0>,
 				       <&wcd_spi_0 1>,
@@ -82,7 +82,7 @@
 		qcom,img-filename = "cpe_9340";
 	};
 
-	qcom,wcd-dsp-glink {
+	msm8998_wdsp_glink: qcom,wcd-dsp-glink {
 		compatible = "qcom,wcd-dsp-glink";
 	};
 };
