@@ -155,6 +155,137 @@
 	};
 };
 
+&pm8998_vadc {
+	vph_pwr {
+		reg = <ADC_VPH_PWR>;
+		label = "vph_pwr";
+		qcom,decimation = <1024>;
+		qcom,pre-scaling = <1 3>;
+		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_DEFAULT>;
+	};
+
+	vcoin {
+		reg = <ADC_VCOIN>;
+		label = "vcoin";
+		qcom,decimation = <1024>;
+		qcom,pre-scaling = <1 3>;
+		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_DEFAULT>;
+	};
+
+	xo_therm {
+		reg = <ADC_XO_THERM_PU2>;
+		label = "xo_therm";
+		qcom,decimation = <1024>;
+		qcom,pre-scaling = <1 1>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_THERM_100K_PULLUP>;
+	};
+
+	msm_therm {
+		reg = <ADC_AMUX_THM1_PU2>;
+		label = "msm_therm";
+		qcom,decimation = <1024>;
+		qcom,pre-scaling = <1 1>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_THERM_100K_PULLUP>;
+	};
+
+	emmc_therm {
+		reg = <ADC_AMUX_THM2_PU2>;
+		label = "emmc_therm";
+		qcom,decimation = <1024>;
+		qcom,pre-scaling = <1 1>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_THERM_100K_PULLUP>;
+	};
+
+	pa_therm0 {
+		reg = <ADC_AMUX_THM3_PU2>;
+		label = "pa_therm0";
+		qcom,decimation = <1024>;
+		qcom,pre-scaling = <1 1>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_THERM_100K_PULLUP>;
+	};
+
+	pa_therm1 {
+		reg = <ADC_AMUX_THM4_PU2>;
+		label = "pa_therm1";
+		qcom,decimation = <1024>;
+		qcom,pre-scaling = <1 1>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_THERM_100K_PULLUP>;
+	};
+
+	quiet_therm {
+		reg = <ADC_AMUX_THM5_PU2>;
+		label = "quiet_therm";
+		qcom,decimation = <1024>;
+		qcom,pre-scaling = <1 1>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_THERM_100K_PULLUP>;
+	};
+};
+
+&pm8998_adc_tm {
+	io-channels = <&pm8998_vadc ADC_VPH_PWR>,
+		      <&pm8998_vadc ADC_AMUX_THM1_PU2>,
+		      <&pm8998_vadc ADC_AMUX_THM2_PU2>,
+		      <&pm8998_vadc ADC_AMUX_THM3_PU2>,
+		      <&pm8998_vadc ADC_AMUX_THM4_PU2>,
+		      <&pm8998_vadc ADC_AMUX_THM5_PU2>,
+		      <&pm8998_vadc ADC_XO_THERM_PU2>;
+
+	vph_pwr {
+		reg = <ADC_VPH_PWR>;
+		qcom,kernel-client;
+		qcom,scale-type = <0>;
+		qcom,prescaling = <3>;
+	};
+
+	msm_therm {
+		reg = <ADC_AMUX_THM1_PU2>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+	};
+
+	emmc_therm {
+		reg = <ADC_AMUX_THM2_PU2>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+	};
+
+	pa_therm0 {
+		reg = <ADC_AMUX_THM3_PU2>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+	};
+
+	pa_therm1 {
+		reg = <ADC_AMUX_THM4_PU2>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+	};
+
+	quiet_therm {
+		reg = <ADC_AMUX_THM5_PU2>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+	};
+
+	xo_therm {
+		reg = <ADC_XO_THERM_PU2>;
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+	};
+};
+
 &soc {
 	qcom,sensor-information {
 		sensor_information28: qcom,sensor-information-28 {
