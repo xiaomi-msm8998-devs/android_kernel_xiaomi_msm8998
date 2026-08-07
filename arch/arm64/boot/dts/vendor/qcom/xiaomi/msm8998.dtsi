@@ -16,9 +16,15 @@
 /delete-node/ &pil_video_mem;
 /delete-node/ &modem_mem;
 /delete-node/ &pil_adsp_mem;
+/delete-node/ &cont_splash_mem;
 
 / {
 	reserved-memory {
+		cont_splash_mem: splash_region@9d400000 {
+			reg = <0 0x9d400000 0 0x2400000>;
+			label = "cont_splash_mem";
+		};
+
 		pil_ipa_gpu_mem: pil_ipa_gpu_region@95600000 {
 			compatible = "removed-dma-pool";
 			no-map;
