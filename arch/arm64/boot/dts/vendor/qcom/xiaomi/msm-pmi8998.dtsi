@@ -42,8 +42,9 @@
 };
 
 &pmi8998_wled {
-	qcom,switch-freq-khz = <600>;
-	/delete-property/ qcom,auto-calibration-enable;
+	status = "okay";
+	qcom,switching-freq = <600>;
+	qcom,sync-dly = <800>;
 };
 
 &pmi8998_flash0 {

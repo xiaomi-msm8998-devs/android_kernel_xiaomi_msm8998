@@ -769,10 +769,10 @@
 };
 
 &pmi8998_wled {
-	qcom,led-strings-list = [00 01 02 03];
-	qcom,fs-curr-ua = <20000>;
+	qcom,string-cfg = <15>;
+	qcom,fs-current-limit = <20000>;
 	qcom,en-cabc;
-	qcom,ovp-mv = <19600>;
+	qcom,ovp = <19600>;
 };
 
 &red_led { /* Notification LED */
