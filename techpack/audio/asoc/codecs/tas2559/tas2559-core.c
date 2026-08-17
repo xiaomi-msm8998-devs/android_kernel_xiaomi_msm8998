@@ -1984,10 +1984,8 @@ static int doMultiRegCheckSum(struct tas2559_priv *pTAS2559, enum channel chl,
 {
 	int nResult = 0, i;
 	unsigned char nCRCChkSum = 0;
-	unsigned char nBuf1[128];
-	unsigned char nBuf2[128];
 	struct TYCRC TCRCData;
-	unsigned char *pRegVal;
+	unsigned char *pRegVal = NULL;
 
 	if ((nReg + len - 1) > 127) {
 		nResult = -EINVAL;
@@ -2012,29 +2010,28 @@ static int doMultiRegCheckSum(struct tas2559_priv *pTAS2559, enum channel chl,
 			nResult = -EINVAL;
 			goto end;
 		} else {
-			if (chl == DevA) {
-				nResult = pTAS2559->bulk_read(pTAS2559, DevA,
-							      TAS2559_REG(nBook, nPage, TCRCData.mnOffset), nBuf1, TCRCData.mnLen);
-
-				if (nResult < 0)
-					goto end;
-			} else if (chl == DevB) {
-				nResult = pTAS2559->bulk_read(pTAS2559, DevB,
-							      TAS2559_REG(nBook, nPage, TCRCData.mnOffset), nBuf2, TCRCData.mnLen);
-
-				if (nResult < 0)
-					goto end;
-			}
-
-			if (chl == DevA) {
-				pRegVal = nBuf1;
-			} else if (chl == DevB)
-				pRegVal = nBuf2;
-			else {
+			if (chl != DevA && chl != DevB) {
 				dev_err(pTAS2559->dev, "channel error %d\n", chl);
 				nResult = -EINVAL;
 				goto end;
 			}
+
+			pRegVal = kmalloc(TCRCData.mnLen, GFP_KERNEL);
+			if (!pRegVal) {
+				nResult = -ENOMEM;
+				goto end;
+			}
+
+			if (chl == DevA) {
+				nResult = pTAS2559->bulk_read(pTAS2559, DevA,
+							      TAS2559_REG(nBook, nPage, TCRCData.mnOffset), pRegVal, TCRCData.mnLen);
+			} else {
+				nResult = pTAS2559->bulk_read(pTAS2559, DevB,
+							      TAS2559_REG(nBook, nPage, TCRCData.mnOffset), pRegVal, TCRCData.mnLen);
+			}
+
+			if (nResult < 0)
+				goto end;
 
 			for (i = 0; i < TCRCData.mnLen; i++) {
 				if ((nBook == TAS2559_BOOK_ID(TAS2559_SA_COEFF_SWAP_REG))
@@ -2055,6 +2052,7 @@ static int doMultiRegCheckSum(struct tas2559_priv *pTAS2559, enum channel chl,
 	}
 
 end:
+	kfree(pRegVal);
 
 	return nResult;
 }
