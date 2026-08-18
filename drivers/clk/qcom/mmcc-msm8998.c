@@ -902,7 +902,7 @@ static struct freq_tbl ftbl_video_core_clk_src[] = {
 
 static struct freq_tbl ftbl_video_core_clk_src_vq[] = {
 	F( 200000000, P_GPLL0,      3,    0,     0),
-	F( 269330000, P_MMPLL0_OUT_EVEN,     3,    0,     0),
+	F( 269333333, P_MMPLL0_OUT_EVEN,     3,    0,     0),
 	F( 355200000, P_MMPLL6_OUT_EVEN,   2.5,    0,     0),
 	F( 444000000, P_MMPLL6_OUT_EVEN,     2,    0,     0),
 	F( 533000000, P_MMPLL3_OUT_EVEN,     2,    0,     0),
@@ -1118,7 +1118,7 @@ static struct freq_tbl ftbl_video_subcore_clk_src[] = {
 
 static struct freq_tbl ftbl_video_subcore_clk_src_vq[] = {
 	F( 200000000, P_GPLL0,      3,    0,     0),
-	F( 269330000, P_MMPLL0_OUT_EVEN,     3,    0,     0),
+	F( 269333333, P_MMPLL0_OUT_EVEN,     3,    0,     0),
 	F( 355200000, P_MMPLL6_OUT_EVEN,   2.5,    0,     0),
 	F( 444000000, P_MMPLL6_OUT_EVEN,     2,    0,     0),
 	F( 533000000, P_MMPLL3_OUT_EVEN,     2,    0,     0),
@@ -3672,21 +3672,21 @@ static void msm_mmsscc_hamster_fixup(void)
 
 	video_core_clk_src.freq_tbl = ftbl_video_core_clk_src_vq;
 	video_core_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOWER] = 200000000;
-	video_core_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW] = 269330000;
+	video_core_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW] = 269333333;
 	video_core_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW_L1] = 355200000;
 	video_core_clk_src.clkr.hw.init->rate_max[VDD_DIG_NOMINAL] = 444000000;
 	video_core_clk_src.clkr.hw.init->rate_max[VDD_DIG_HIGH] = 533000000;
 
 	video_subcore0_clk_src.freq_tbl = ftbl_video_subcore_clk_src_vq;
 	video_subcore0_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOWER] = 200000000;
-	video_subcore0_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW] = 269330000;
+	video_subcore0_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW] = 269333333;
 	video_subcore0_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW_L1] = 355200000;
 	video_subcore0_clk_src.clkr.hw.init->rate_max[VDD_DIG_NOMINAL] = 444000000;
 	video_subcore0_clk_src.clkr.hw.init->rate_max[VDD_DIG_HIGH] = 533000000;
 
 	video_subcore1_clk_src.freq_tbl = ftbl_video_subcore_clk_src_vq;
 	video_subcore1_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOWER] = 200000000;
-	video_subcore1_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW] = 269330000;
+	video_subcore1_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW] = 269333333;
 	video_subcore1_clk_src.clkr.hw.init->rate_max[VDD_DIG_LOW_L1] = 355200000;
 	video_subcore1_clk_src.clkr.hw.init->rate_max[VDD_DIG_NOMINAL] = 444000000;
 	video_subcore1_clk_src.clkr.hw.init->rate_max[VDD_DIG_HIGH] = 533000000;
