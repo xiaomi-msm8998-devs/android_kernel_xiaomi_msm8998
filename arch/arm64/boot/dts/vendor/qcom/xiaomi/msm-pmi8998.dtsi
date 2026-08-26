@@ -66,3 +66,7 @@
 	qcom,current-ma = <75>;
 	qcom,ires-ua = <13000>;
 };
+
+&pmi8998_switch0 {
+	qcom,led-mask = <3>;
+};
