@@ -25,6 +25,10 @@
 	};
 };
 
+&low_vbat {
+	temperature = <3500>;
+};
+
 &pmi8998_lsid1 {
 	qcom,leds@d000 {
 		red_led: red {
