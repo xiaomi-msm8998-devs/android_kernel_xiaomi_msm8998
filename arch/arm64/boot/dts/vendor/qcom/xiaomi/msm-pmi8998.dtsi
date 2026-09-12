@@ -17,6 +17,9 @@
 };
 
 &pmi8998_fg {
+	qcom,slope-limit-temp-threshold = <100>;
+	qcom,slope-limit-coeffs = <10 11 12 13>;
+
 	qcom,fg-memif@4400 {
 		interrupts = <0x2 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
 			    <0x2 0x44 0x2 IRQ_TYPE_EDGE_BOTH>;
