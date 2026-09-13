@@ -1872,6 +1872,9 @@ int smblib_get_prop_batt_status(struct smb_charger *chg,
 	bool usb_online, dc_online, qnovo_en;
 	u8 stat, pt_en_cmd;
 	int rc;
+#ifdef CONFIG_MACH_XIAOMI_MSM8998
+	int batt_health;
+#endif
 
 	rc = smblib_get_prop_usb_online(chg, &pval);
 	if (rc < 0) {
@@ -1888,6 +1891,16 @@ int smblib_get_prop_batt_status(struct smb_charger *chg,
 		return rc;
 	}
 	dc_online = (bool)pval.intval;
+
+#ifdef CONFIG_MACH_XIAOMI_MSM8998
+	rc = smblib_get_prop_batt_health(chg, &pval);
+	if (rc < 0) {
+		smblib_err(chg, "Couldn't get batt health property rc=%d\n",
+			rc);
+		return rc;
+	}
+	batt_health = pval.intval;
+#endif
 
 	rc = smblib_read(chg, BATTERY_CHARGER_STATUS_1_REG, &stat);
 	if (rc < 0) {
@@ -1920,7 +1933,15 @@ int smblib_get_prop_batt_status(struct smb_charger *chg,
 		break;
 	case TERMINATE_CHARGE:
 	case INHIBIT_CHARGE:
-		val->intval = POWER_SUPPLY_STATUS_FULL;
+#ifdef CONFIG_MACH_XIAOMI_MSM8998
+		if (batt_health == POWER_SUPPLY_HEALTH_WARM)
+			val->intval = POWER_SUPPLY_STATUS_CHARGING;
+		else if (batt_health == POWER_SUPPLY_HEALTH_OVERHEAT ||
+			 batt_health == POWER_SUPPLY_HEALTH_COLD)
+			val->intval = POWER_SUPPLY_STATUS_NOT_CHARGING;
+		else
+#endif
+			val->intval = POWER_SUPPLY_STATUS_FULL;
 		break;
 	case DISABLE_CHARGE:
 		val->intval = POWER_SUPPLY_STATUS_NOT_CHARGING;
