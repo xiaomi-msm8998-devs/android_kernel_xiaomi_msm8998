@@ -1240,6 +1240,9 @@ static void fg_cap_learning_update(struct fg_dev *fg)
 	struct fg_gen3_chip *chip = container_of(fg, struct fg_gen3_chip, fg);
 	int rc;
 	unsigned int batt_soc, batt_soc_msb, cc_soc_sw;
+#ifdef CONFIG_MACH_XIAOMI_MSM8998
+	int msoc;
+#endif
 	bool input_present = is_input_present(fg);
 	bool prime_cc = false;
 
@@ -1253,6 +1256,26 @@ static void fg_cap_learning_update(struct fg_dev *fg)
 		chip->cl.init_cc_uah = 0;
 		goto out;
 	}
+
+#ifdef CONFIG_MACH_XIAOMI_MSM8998
+	/* Qualify every path that can prime CC_SOC_SW to full. */
+	if (fg->charge_done) {
+		rc = fg_get_msoc(fg, &msoc);
+		if (rc < 0) {
+			pr_err("Error in getting monotonic SOC, rc=%d\n", rc);
+			chip->cl.active = false;
+			chip->cl.init_cc_uah = 0;
+			goto out;
+		}
+		if (msoc < 99) {
+			pr_warn("Ignoring premature charge termination at %d%%\n",
+				msoc);
+			chip->cl.active = false;
+			chip->cl.init_cc_uah = 0;
+			goto out;
+		}
+	}
+#endif
 
 	if (fg->charge_status == fg->prev_charge_status)
 		goto out;
