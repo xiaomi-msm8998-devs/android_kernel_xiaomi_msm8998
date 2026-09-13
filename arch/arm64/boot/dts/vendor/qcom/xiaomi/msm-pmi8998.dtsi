@@ -17,6 +17,7 @@
 };
 
 &pmi8998_fg {
+	qcom,cl-max-temp = <450>;
 	qcom,slope-limit-temp-threshold = <100>;
 	qcom,slope-limit-coeffs = <10 11 12 13>;
 
