@@ -546,8 +546,73 @@ static int fg_get_charge_counter_shadow(struct fg_dev *fg, int *val)
 	return 0;
 }
 
+#ifdef CONFIG_MACH_XIAOMI_MSM8998
+static int fg_get_charge_counter_normalized(struct fg_dev *fg, int *val)
+{
+	struct fg_gen3_chip *chip = container_of(fg, struct fg_gen3_chip, fg);
+	u8 soc_data[(MONOTONIC_SOC_WORD - BATT_SOC_WORD + 1) * 4];
+	u32 batt_soc;
+	u16 cutoff_soc, full_soc, monotonic_soc;
+	u64 cutoff_soc_q32, full_soc_q32;
+	int rc;
+
+	if (!fg->soc_reporting_ready || fg->fg_restarting ||
+			fg->battery_missing || chip->cl.learned_cc_uah <= 0)
+		return -ENODATA;
+
+	/* Read BATT_SOC, its limits and MONOTONIC_SOC atomically. */
+	rc = fg_sram_read(fg, BATT_SOC_WORD, BATT_SOC_OFFSET, soc_data,
+			sizeof(soc_data), FG_IMA_DEFAULT);
+	if (rc < 0) {
+		pr_err("Error in reading normalized SOC state, rc=%d\n", rc);
+		return rc;
+	}
+
+	batt_soc = (u32)soc_data[0] | (u32)soc_data[1] << 8 |
+			(u32)soc_data[2] << 16 | (u32)soc_data[3] << 24;
+	cutoff_soc = (u16)soc_data[8] | (u16)soc_data[9] << 8;
+	full_soc = (u16)soc_data[10] | (u16)soc_data[11] << 8;
+	monotonic_soc = (u16)soc_data[14] | (u16)soc_data[15] << 8;
+
+	if (monotonic_soc) {
+		*val = div64_u64((u64)monotonic_soc *
+			chip->cl.learned_cc_uah, 0xffff);
+		return 0;
+	}
+
+	/* Recover from a transient zero MONOTONIC_SOC using normalized BSOC. */
+	cutoff_soc_q32 = (u64)cutoff_soc << 16;
+	full_soc_q32 = (u64)full_soc << 16;
+
+	if (full_soc_q32 <= cutoff_soc_q32) {
+		pr_err_ratelimited("Invalid SOC limits: cutoff=%u full=%u\n",
+			cutoff_soc, full_soc);
+		return -EINVAL;
+	}
+
+	if (batt_soc <= cutoff_soc_q32) {
+		*val = 0;
+	} else if (batt_soc >= full_soc_q32) {
+		*val = chip->cl.learned_cc_uah;
+	} else {
+		*val = div64_u64(((u64)batt_soc - cutoff_soc_q32) *
+			chip->cl.learned_cc_uah,
+			full_soc_q32 - cutoff_soc_q32);
+	}
+
+	if (*val > chip->cl.learned_cc_uah / 20)
+		pr_warn_ratelimited("MONOTONIC_SOC=0; using normalized "
+			"BATT_SOC charge counter=%d uAh\n", *val);
+
+	return 0;
+}
+#endif
+
 static int fg_get_charge_counter(struct fg_dev *fg, int *val)
 {
+#ifdef CONFIG_MACH_XIAOMI_MSM8998
+	return fg_get_charge_counter_normalized(fg, val);
+#else
 	struct fg_gen3_chip *chip = container_of(fg, struct fg_gen3_chip, fg);
 	int rc;
 	int cc_soc;
@@ -560,6 +625,7 @@ static int fg_get_charge_counter(struct fg_dev *fg, int *val)
 
 	*val = div_s64((int64_t)cc_soc * chip->cl.learned_cc_uah, CC_SOC_30BIT);
 	return 0;
+#endif
 }
 
 static int fg_get_jeita_threshold(struct fg_dev *fg,
