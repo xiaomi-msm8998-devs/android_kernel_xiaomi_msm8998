@@ -738,10 +738,16 @@ static int netlink_release(struct socket *sock)
 
 	/* Terminate any outstanding dump */
 	if (nlk->cb_running) {
-		if (nlk->cb.done)
-			nlk->cb.done(&nlk->cb);
-		module_put(nlk->cb.module);
-		kfree_skb(nlk->cb.skb);
+		mutex_lock(nlk->cb_mutex);
+		if (nlk->cb_running) {
+			if (nlk->cb.done)
+				nlk->cb.done(&nlk->cb);
+
+			module_put(nlk->cb.module);
+			kfree_skb(nlk->cb.skb);
+			nlk->cb_running = false;
+		}
+		mutex_unlock(nlk->cb_mutex);
 	}
 
 	module_put(nlk->module);
@@ -770,18 +776,6 @@ static int netlink_release(struct socket *sock)
 	local_bh_disable();
 	sock_prot_inuse_add(sock_net(sk), &netlink_proto, -1);
 	local_bh_enable();
-	if (nlk->cb_running) {
-		mutex_lock(nlk->cb_mutex);
-		if (nlk->cb_running) {
-			if (nlk->cb.done)
-				nlk->cb.done(&nlk->cb);
-
-			module_put(nlk->cb.module);
-			kfree_skb(nlk->cb.skb);
-			nlk->cb_running = false;
-		}
-		mutex_unlock(nlk->cb_mutex);
-	}
 	sock_put(sk);
 	return 0;
 }
